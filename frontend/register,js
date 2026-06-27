@@ -1,0 +1,66 @@
+const form = document.getElementById("registerForm");
+
+form.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const student = {
+
+        name: document.getElementById("name").value,
+
+        email: document.getElementById("email").value,
+
+        password: document.getElementById("password").value,
+
+        department: document.getElementById("department").value,
+
+        year: document.getElementById("year").value
+
+    };
+
+    try {
+
+        const response = await fetch("http://localhost:5000/api/student/register", {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json"
+
+            },
+
+            body: JSON.stringify(student)
+
+        });
+
+        const data = await response.json();
+
+        const message = document.getElementById("message");
+
+        if (response.ok) {
+
+            message.innerHTML =
+                "<span class='text-success'>" + data.message + "</span>";
+
+            form.reset();
+
+        }
+
+        else {
+
+            message.innerHTML =
+                "<span class='text-danger'>" + data.message + "</span>";
+
+        }
+
+    }
+
+    catch (error) {
+
+        document.getElementById("message").innerHTML =
+            "<span class='text-danger'>Server Error</span>";
+
+    }
+
+});
